@@ -1,1 +1,1 @@
-{"name":"mtd-typecheck","private":true,"version":"1.0.0","devDependencies":{"typescript":"7.0.2","@types/google-apps-script":"2.0.14","acorn":"8.19.0"}}
+{"name":"mtd-typecheck","private":true,"version":"1.0.0","devDependencies":{"typescript":"7.0.2","@types/google-apps-script":"2.0.16","acorn":"8.19.0"}}
