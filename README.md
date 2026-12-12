@@ -65,7 +65,7 @@ path with a space next to a canary folder (L104). CI runs shellcheck on every tr
 - **One verdict.** Every suite feeds one line. A failure is either listed in `tests/expected_deployed.txt` or
   `tests/known_open.txt` as `<suite> | <exact line>` with an owner's OK, or the run fails. An entry that no longer matches
   anything also fails the run, so the list of allowed failures cannot quietly rot.
-- **Lessons become guards.** `tests/LESSONS.md` lists 110 mistake classes: 99 from the source project and 11 found here. Each row gives its
+- **Lessons become guards.** `tests/LESSONS.md` lists 111 mistake classes: 100 from the source project and 11 found here. Each row gives its
   evidence (what happened, when, how it was found) and the check that now catches it. A bug fix adds a guard for the
   bug's class, not only the case. Many rows are about the tests themselves: a mock that dropped an argument, a fuzz
   generator that lost float precision, a mutant that looped forever and was counted as killed. Most of those checks are
@@ -112,7 +112,8 @@ path with a space next to a canary folder (L104). CI runs shellcheck on every tr
 3. Create the Apps Script project and copy its script ID from the editor's Project Settings. Put it into `deploy.ps1` (`$PinnedScriptId`) and `.clasp.json` in one
    reviewed commit.
 4. In a commit of its own, set `last_review_commit` in `tests/workflow_review.json` to the first commit's SHA and
-   `last_review_date` to today. Until this commit, `./runall.sh` on `main` fails the GUARD
+   `last_review_date` to today, and leave `full_runall` null: it names the FULL runall PASS each later review rests on
+   (CLAUDE.md § Workflow-integrity review, M132). Until this commit, `./runall.sh` on `main` fails the GUARD
    `last_review_commit is not a commit on main`.
 5. Run `PWSH=pwsh FULL=1 ./runall.sh` and expect `VERDICT: PASS`. Push `main`, wait for check-run `runall` to succeed,
    then apply the two rulesets in `docs/RULESETS.md`. They require that check, so applying them first would block the

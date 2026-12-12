@@ -1,6 +1,7 @@
 {
   "last_review_commit": "SET_TO_THE_FIRST_COMMIT_AFTER_CREATING_THE_PROJECT",
   "last_review_date": "YYYY-MM-DD",
+  "full_runall": null,
   "threshold_commits": 8,
   "threshold_lines": 400,
   "paths": [

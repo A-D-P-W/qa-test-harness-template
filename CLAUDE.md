@@ -99,5 +99,10 @@
   then rebase or pull (M126). When it shows, dispatch the workflow-integrity reviewer and its QA
   tester before the next release (gaps, conflicting rules, stale additions, never-run tests, docs that disagree with the
   scripts); fix or surface findings, then set `last_review_commit` to the last commit the review covered, in a commit of its own.
+- A review is recorded only after `FULL=1 ./runall.sh` ends `VERDICT: PASS` on a commit that contains `last_review_commit`
+  (M132): runall's GUARDs run only inside runall.sh, so single suites can approve a commit runall fails. The record commit
+  names that run in `tests/workflow_review.json` `full_runall` (`sha`: the full SHA it ran on, an ancestor of HEAD;
+  `verdict`: `PASS - no regressions`; `where`; `date`, YYYY-MM-DD, no earlier than that commit). It is null until the first
+  review, while `last_review_commit` is the first commit (README step 4); tests/v019.test.js fails any other null record.
 - Reviews so far: <one line per review, oldest first: date, the commits it covered (`<first>..<last>`), its findings by
   severity and the LESSONS rows that fixed them. A new project starts with no entries.>

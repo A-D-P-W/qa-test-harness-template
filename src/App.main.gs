@@ -6,8 +6,11 @@
  */
 
 // ===================== VERSION =====================
-const VERSION = '0.1.8';
+const VERSION = '0.1.9';
 /* CHANGELOG (newest first; the full record is this list, git history and tests/LESSONS.md)
+ * 0.1.9  2026-12-12  Ported from MailToDrive (L132): a workflow review is recorded only after a FULL runall PASS on a
+ *                    commit that contains last_review_commit; tests/workflow_review.json full_runall names that run, null
+ *                    until the first review; tests/v019.test.js checks the record (M132).
  * 0.1.8  2026-11-15  Ported from MailToDrive: tools/review_count.py also counts origin/main when HEAD does not contain it,
  *                    with a NOTICE that the checkout is stale or diverged (M126); runall prints `NOTICE: CI time budget`
  *                    when a FULL CI run uses more than 80% of the runall job's timeout-minutes (MailToDrive 3.12.14).
